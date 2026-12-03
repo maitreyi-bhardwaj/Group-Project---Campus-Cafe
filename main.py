@@ -31,7 +31,7 @@ def main():
         if choice == "0":
             print("Thank you for using our Campus Cafe!!")
             break
-        elif choice in ["1", "2", "3", "4", "5", "6", "7", "8", "9"]:
+        elif choice in ["1", "2", "3", "4", "5", "6", "7", "8"]:
             print("tbd")
         else:
             print("Invalid choice -- Please try again!")
