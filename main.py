@@ -5,11 +5,15 @@
 #My input: user's choices / order information
 #My output: menu, order information, (est) wait times, daily sales reports
 
+from cafe import Cafe
+
 def main():
     '''
     Here the user can interact with our campus cafe program
     They get to choose what they want to do using our menu options below
     '''
+
+    cafe = Cafe() #creating our cafe object here before user starts using our menu
 
     print("Welcome to Campus Cafe!!")
 
@@ -31,8 +35,64 @@ def main():
         if choice == "0":
             print("Thank you for using our Campus Cafe!!")
             break
-        elif choice in ["1", "2", "3", "4", "5", "6", "7", "8"]:
-            print("tbd")
+        elif choice == "1":
+            print(cafe.show_menu())
+        elif choice == "2":
+            customer_name = input("Please enter your name: ").strip()
+            items = input("Please enter the items you want (but separated by commas!): ").strip()
+
+            item_names = []
+
+            if items != "":
+                for item in items.split(","):
+                    item_names.append(item.strip())
+
+            try: #We use our Cafe class to check if order is still valid and then we place it
+                order = cafe.place_order(customer_name, item_names)
+                print("Your order has been placed!!")
+                print(order)
+            except ValueError as error:
+                print(error)
+
+        elif choice == "3":
+            print(cafe.show_pending_orders())
+
+        elif choice == "4":
+            order = cafe.peek_next_order()
+
+            if order is None:
+                print("There are no pending orders")
+            else:
+                print("Our next order:")
+                print(order)
+
+        elif choice == "5":
+            order = cafe.fulfill_next_order()
+
+            if order is None:
+                print("There are no orders here to fulfill")
+            else:
+                print("We have fulfilled the order:")
+                print(order)
+
+        elif choice == "6":
+            try: #making sure here that the user gave (valid) integer for our order id
+                order_id = int(input("Please enter order's ID: "))
+            except ValueError:
+                print("Invalid order ID (please enter an integer!)")
+                continue
+
+            wait_time = cafe.estimate_wait(order_id)
+
+            if wait_time is None:
+                print("This order is not on our pending list")
+            else:
+                print(f"The estimated waiting time: {wait_time} mins")
+
+        elif choice == "7":
+            print(cafe.show_completed_orders())
+        elif choice == "8":
+            print(cafe.daily_summary())
         else:
             print("Invalid choice -- Please try again!")
 
