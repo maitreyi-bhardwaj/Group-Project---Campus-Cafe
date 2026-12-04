@@ -121,6 +121,100 @@ class TestReports(unittest.TestCase):
         self.assertEqual(report3["average_order"], 800)
         print(f"Most popular item: {report3['most_popular']}")
         self.assertEqual(report3["most_popular"], "Coffee")
+
+    def test_two_items_tied(self):
+        #This is my test 4 where 2 items are equally popular but I add them in reverse alphabetical order
+        
+        print()
+        print("This is my test 4 where I test our daily report with 2 equally popular items")
+        print()
+        
+        muffin = MenuItem("Muffin", 350, 1)
+        latte = MenuItem("Latte", 500, 4)
+        
+        order1 = Order(101, "Customer 1")
+        order1.add_item(muffin)
+        order1.add_item(latte)
+        order1.status = "completed"
+        
+        completed_orders4 = [order1]
+        pending_count4 = 0 
+        report4 = daily_summary(completed_orders4, pending_count4)
+        
+        print(f"My daily report: {report4}")
+        
+        print()
+        print("Now I must check if my test 4 results are correct")
+        
+        print(f"Completed orders: {report4['completed_count']}")
+        self.assertEqual(report4["completed_count"], 1)
+        
+        print(f"Pending orders: {report4['pending_count']}")
+        self.assertEqual(report4["pending_count"], 0)
+        
+        print(f"Total revenue: {report4['total_revenue']}")
+        self.assertEqual(report4["total_revenue"], 850)
+        
+        print(f"Average order value: {report4['average_order']}")
+        self.assertEqual(report4["average_order"], 850)
+        
+        print(f"Most popular item: {report4['most_popular']}")
+        self.assertEqual(report4["most_popular"], "Latte")
+
+    def test_unchanged_orders(self):
+        #This is my test 5 where I want to make sure our report doesn't change our existing orders
+        
+        print()
+        print("This is my test 5 where I test if our orders remain unchanged")
+        print()
+        
+        latte = MenuItem("Latte", 500, 4)
+        muffin = MenuItem("Muffin", 350, 1)
+        coffee = MenuItem("Coffee", 250, 2)
+        order1 = Order(101, "Customer 1")
+        
+        order1.add_item(latte)
+        order1.add_item(muffin)
+        order1.status = "completed"
+        
+        order2 = Order(102, "Customer 2")
+        order2.add_item(coffee)
+        order2.status = "completed"
+        
+        completed_orders5 = [order1, order2]
+        pending_count5 = 0 #I'm generating the report twice to see if I still get the same results
+        report5 = daily_summary(completed_orders5, pending_count5)
+        report6 = daily_summary(completed_orders5, pending_count5)
+        
+        print(f"My first daily report: {report5}")
+        print(f"My second daily report: {report6}")
+        
+        print()
+        print("Now I must check if my test 5 results are correct")
+        
+        print(f"Are both reports the same? {report5 == report6}")
+        self.assertEqual(report5, report6)
+        
+        print(f"Number of completed orders: {len(completed_orders5)}")
+        self.assertEqual(completed_orders5, [order1, order2])
+        
+        print(f"Number of items in order 1: {len(order1.items)}")
+        self.assertEqual(order1.items, [latte, muffin])
+        
+        print(f"Number of items in order 2: {len(order2.items)}")
+        self.assertEqual(order2.items, [coffee])
+        
+        print(f"Status of order 1: {order1.status}")
+        self.assertEqual(order1.status, "completed")
+        
+        print(f"Status of order 2: {order2.status}")
+        self.assertEqual(order2.status, "completed")
+        
+        print(f"Total of order 1: {order1.calculate_total()}")
+        self.assertEqual(order1.calculate_total(), 850)
+        
+        print(f"Total of order 2: {order2.calculate_total()}")
+        self.assertEqual(order2.calculate_total(), 250)
         
 if __name__ == "__main__":
     unittest.main()
