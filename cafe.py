@@ -17,7 +17,8 @@ Note: pending orders are FIFO
 '''
 
 from collections import deque
-
+from order import Order
+from menu_item import MenuItem
 
 class Cafe:
 
