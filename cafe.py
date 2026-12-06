@@ -17,21 +17,21 @@ Note: pending orders are FIFO
 '''
 
 from collections import deque
-
+from order import Order
+from menu_item import create_menu, find_menu_item
+from reports import daily_summary
 
 class Cafe:
 
     def __init__(self):
-        self.menu = []
+        self.menu = create_menu()  # Use the create_menu function to initialize the menu
         self.pending_orders = deque()
         self.completed_orders = []
         self.next_order_id = 101
 
     def find_menu_item(self, name):
-        #locate a menu item by name. 
-        #returns matching MenuItem or None. 
-        pass
-
+        return find_menu_item(self.menu, name)  # Use the find_menu_item function to locate a menu item by name
+       
     def place_order(self, customer_name, item_names):
         if not customer_name.strip():
             raise ValueError("Invalid order: Customer name cannot be empty.")
@@ -81,8 +81,12 @@ class Cafe:
         return None #if the order is missing, return None. Otherwise returns integer minutes.
         
     def show_menu(self):
-        #This method should print the menu items in a user-friendly format.
-        pass
+        if not self.menu:
+            return "Menu is empty."
+        result = []
+        for item in self.menu:
+            result.append(str(item))
+        return "\n".join(result)
 
     def show_pending_orders(self):  #traverse pending orders and format each one
         if not self.pending_orders:
@@ -91,14 +95,16 @@ class Cafe:
 
         for order in self.pending_orders:
             result.append(str(order))
-
         return "\n".join(result)
             
-    def show_completed_orders(self):
-        #This method should print the completed orders in a user-friendly format.
-        pass
+    def show_completed_orders(self): #print completed orders 
+        if not self.completed_orders:
+            return "No completed orders."
+        result = []
+        for order in self.completed_orders:
+            result.append(str(order))
+        return "\n".join(result)
+        
 
     def daily_summary(self):
-        #This method should print a summary of the day's completed orders, including total revenue and number of orders.
-        #this is a formatted analytics report. 
-        pass
+        return daily_summary(self.completed_orders, len(self.pending_orders))  #call the daily_summary function from reports.py and pass the completed orders list and the number of pending orders.
