@@ -27,20 +27,13 @@ class TestReports(unittest.TestCase):
         print()
         print("Now I must check if my test 1 results are correct")
         
-        print(f"Completed orders: {report1['completed_count']}")
-        self.assertEqual(report1["completed_count"], 0) 
-        
-        print(f"Pending orders: {report1['pending_count']}")
-        self.assertEqual(report1["pending_count"], 3)
-        
-        print(f"Total revenue: {report1['total_revenue']}")
-        self.assertEqual(report1["total_revenue"], 0)
-        
-        print(f"Average order value: {report1['average_order']}")
-        self.assertEqual(report1["average_order"], 0)
-        
-        print(f"Most popular item: {report1['most_popular']}")
-        self.assertEqual(report1["most_popular"], None)
+        expected_report1 = "Daily sales report\n"
+        expected_report1 += "Completed orders: 0\n"
+        expected_report1 += "Pending orders: 3\n"
+        expected_report1 += "Total revenue: $0.00\n"
+        expected_report1 += "Average order value: $0.00\n"
+        expected_report1 += "Most popular item: None"
+        self.assertEqual(report1, expected_report1)
 
     def test_single_completed_order(self):
         
@@ -65,20 +58,13 @@ class TestReports(unittest.TestCase):
         print()
         print("Now I must check if my test 2 results are correct")
         
-        print(f"Completed orders: {report2['completed_count']}")
-        self.assertEqual(report2["completed_count"], 1)
-        
-        print(f"Pending orders: {report2['pending_count']}")
-        self.assertEqual(report2["pending_count"], 2)
-        
-        print(f"Total revenue: {report2['total_revenue']}")
-        self.assertEqual(report2["total_revenue"], 850)
-        
-        print(f"Average order value: {report2['average_order']}")
-        self.assertEqual(report2["average_order"], 850)
-        
-        print(f"Most popular item: {report2['most_popular']}")
-        self.assertEqual(report2["most_popular"], "Latte")
+        expected_report2 = "Daily sales report\n"
+        expected_report2 += "Completed orders: 1\n"
+        expected_report2 += "Pending orders: 2\n"
+        expected_report2 += "Total revenue: $8.50\n"
+        expected_report2 += "Average order value: $8.50\n"
+        expected_report2 += "Most popular item: Latte"
+        self.assertEqual(report2, expected_report2)
 
     def test_two_completed_orders(self):
             
@@ -111,16 +97,13 @@ class TestReports(unittest.TestCase):
             
         print()
         print("Now I must check if my test 3 results are correct")
-        print(f"Completed orders: {report3['completed_count']}")
-        self.assertEqual(report3["completed_count"], 2)
-        print(f"Pending orders: {report3['pending_count']}")
-        self.assertEqual(report3["pending_count"], 1)
-        print(f"Total revenue: {report3['total_revenue']}")
-        self.assertEqual(report3["total_revenue"], 1600)
-        print(f"Average order value: {report3['average_order']}")
-        self.assertEqual(report3["average_order"], 800)
-        print(f"Most popular item: {report3['most_popular']}")
-        self.assertEqual(report3["most_popular"], "Coffee")
+        expected_report3 = "Daily sales report\n"
+        expected_report3 += "Completed orders: 2\n"
+        expected_report3 += "Pending orders: 1\n"
+        expected_report3 += "Total revenue: $16.00\n"
+        expected_report3 += "Average order value: $8.00\n"
+        expected_report3 += "Most popular item: Coffee"
+        self.assertEqual(report3, expected_report3)
 
     def test_two_items_tied(self):
         #This is my test 4 where 2 items are equally popular but I add them in reverse alphabetical order
@@ -146,20 +129,13 @@ class TestReports(unittest.TestCase):
         print()
         print("Now I must check if my test 4 results are correct")
         
-        print(f"Completed orders: {report4['completed_count']}")
-        self.assertEqual(report4["completed_count"], 1)
-        
-        print(f"Pending orders: {report4['pending_count']}")
-        self.assertEqual(report4["pending_count"], 0)
-        
-        print(f"Total revenue: {report4['total_revenue']}")
-        self.assertEqual(report4["total_revenue"], 850)
-        
-        print(f"Average order value: {report4['average_order']}")
-        self.assertEqual(report4["average_order"], 850)
-        
-        print(f"Most popular item: {report4['most_popular']}")
-        self.assertEqual(report4["most_popular"], "Latte")
+        expected_report4 = "Daily sales report\n"
+        expected_report4 += "Completed orders: 1\n"
+        expected_report4 += "Pending orders: 0\n"
+        expected_report4 += "Total revenue: $8.50\n"
+        expected_report4 += "Average order value: $8.50\n"
+        expected_report4 += "Most popular item: Latte"
+        self.assertEqual(report4, expected_report4)
 
     def test_unchanged_orders(self):
         #This is my test 5 where I want to make sure our report doesn't change our existing orders

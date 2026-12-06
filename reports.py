@@ -42,5 +42,20 @@ def daily_summary(completed_orders, pending_count):
             if name < most_popular: #if both items have same count then i first go with whatever comes first (alphabetically)
                 most_popular = name
 
-    return {"completed_count": completed_count, "pending_count": pending_count, "total_revenue": total_revenue, "average_order": average_order, "most_popular": most_popular}
-    #returning all calculated info together so we can use elsewhere in our cafe program
+    #here I am putting all my calculated info together (as formatted string)
+    report = "Daily sales report\n"
+    report += f"Completed orders: {completed_count}\n"
+    report += f"Pending orders: {pending_count}\n"
+    report += f"Total revenue: ${total_revenue / 100:.2f}\n"
+    report += f"Average order value: ${average_order / 100:.2f}\n"
+    report += f"Most popular item: {most_popular}"
+
+    return report
+
+#my time and complexity explanation below:
+#Here c is number of completed orders while t is total number of items across those orders and m is number of items on our menu
+#my time complexity is O(c + t + m) expected as i go through completed orders to calculate revenue as well as count items
+#Our calculate_total() method also goes through items of each order
+#i then go through my dictionary to find most popular item which can have upto m different items
+#my auxillary space complexity is O(m) as my dictionary can hold upto m different menu items and their counts
+#i don't make copies of our completed orders or change them when calculating my report

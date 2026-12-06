@@ -98,3 +98,11 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+#My time and space complexity explanation:
+#Displaying our fixed number of console options takes O(1) time and O(1) space
+#For placing an order I split the user's input and go through each item name
+#This part takes O(s) time and O(s) auxiliary space where s is length of the user's input for items
+#The actual placing of orders, estimating wait times and generating reports are done by our Cafe class and its helpers
+#So the overall complexity of each menu choice also depends on the method being called
+#I create my Cafe object outside my while loop so that our orders stay stored between menu choices
