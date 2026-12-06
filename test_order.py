@@ -11,7 +11,7 @@ from order import Order
 try:
     from menu_item import MenuItem
 except ImportError:
-    #Fallback stub for independent testing before meny_item.py is merged
+    #Fallback stub for independent testing before menu_item.py is merged
     class MenuItem:
         def __init__(self, name, price_cents, prep_time):
             self.name = name
