@@ -1,8 +1,14 @@
 # Sujin Kim
 # CSC 242 Python Data Structures • Fall 2026
-# 11/28/2026
 # Group Project
-# Order
+"""
+order.py
+--------
+Defines the Order class representing a single customer order in Campus Cafe.
+Stores order ID, customer name, ordered MenuItem objects, and order status.
+Provides methods to add items, calculate total cost and preparation time,
+and format the order details as a readable string.
+"""
 
 
 class Order:
