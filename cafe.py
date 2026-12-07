@@ -14,6 +14,26 @@ self.completed_orders - a list that stores orders that have been fufilled
 self.next_order_id - an integer that assigns unique order ids to each order
 
 Note: pending orders are FIFO
+
+Time space complexity: 
+1. find_menu_item - O(n) where n is the number of items in the menu, because we may have to traverse the entire menu to find a specific item.
+- space complexity is O(1) because we are not using any additional data structures that grow with the input size.
+2. place_order - O(n+m) where n is the number of items in the menu and m is the number of items in the order. We may have to traverse the entire menu for each item in the order to validate it.
+- space complexity is O(m) because we are storing the validated items in a list that grows with the number of items in the order.
+3. peek_next_order - O(1) because we are simply accessing the first element of the deque.
+- space complexity is O(1) because we are not using any additional data structures that grow with the input size.
+4. fulfill_next_order - O(1) because we are simply removing the first element of the deque and appending it to the completed orders list.
+- space complexity is O(1) because we are not using any additional data structures that grow with the input size.
+5. estimate_wait - O(k) where k is the number of pending orders. We may have to traverse the entire pending orders deque to calculate the total wait time for a specific order.
+- space complexity is O(1) because we are not using any additional data structures that grow with the input size.
+6. show_menu - O(n) where n is the number of items in the menu, because we may have to traverse the entire menu to format it for display.
+- space complexity is O(n) because we are creating a list of strings that grows with the number of items in the menu.
+7. show_pending_orders - O(k) where k is the number of pending orders, because we may have to traverse the entire pending orders deque to format it for display.
+- space complexity is O(k) because we are creating a list of strings that grows with the number of pending orders.
+8. show_completed_orders - O(c) where c is the number of completed orders, because we may have to traverse the entire completed orders list to format it for display.
+- space complexity is O(c) because we are creating a list of strings that grows with the number of completed orders.
+9. daily_summary - O(c) where c is the number of completed orders, because we may have to traverse the entire completed orders list to generate the summary report.
+- space complexity is O(1) because we are not using any additional data structures that grow with the input size.       
 '''
 
 from collections import deque
@@ -29,7 +49,7 @@ class Cafe:
         self.completed_orders = []
         self.next_order_id = 101
 
-    def find_menu_item(self, name):
+    def find_menu_item(self, name): 
         return find_menu_item(self.menu, name)  # Use the find_menu_item function to locate a menu item by name
        
     def place_order(self, customer_name, item_names):
