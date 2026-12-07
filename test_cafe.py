@@ -13,7 +13,11 @@ Test cases include:
 6. Fulfilling the next order, displaying completed orders, and showing remaining pending orders
 7. Estimating wait time for orders after fulfilling
 8. Adding another order and testing peeking at the next order
-9. Empty queue to test boundary cases (peeking, fulfilling, and estimating wait time for non-existent orders)    
+9. Empty queue to test boundary cases (peeking, fulfilling, and estimating wait time for non-existent orders) 
+10. Empty customer name
+11. Empty order
+12. Daily Summary Report
+    
 
 
 '''
