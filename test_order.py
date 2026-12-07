@@ -1,8 +1,15 @@
 # Sujin Kim
 # CSC 242 Python Data Structures • Fall 2026
-# 11/28/2026
 # Group Project
-# test_order
+# Order Unit Tests
+
+"""
+test_order.py
+-------------
+Unit tests for the Order class in order.py using Python's unittest module.
+Verifies order initialization, adding menu items, total price and prep time
+calculations, string formatting, and edge-case handling.
+"""
 
 
 import unittest
